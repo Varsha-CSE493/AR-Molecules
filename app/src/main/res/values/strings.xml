@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">AR Molecules</string>
+    <string name="app_full_title">AR Chemistry Molecule Visualizer</string>
+
+    <string name="status_scanning">Scanning surface…</string>
+    <string name="status_plane_ready">Surface detected • Tap to place</string>
+    <string name="status_instant_ready">Quick place ready • Tap to place</string>
+    <string name="status_placed">Anchored • Drag to rotate</string>
+    <string name="status_lab_3d">3D Lab Mode • Drag to rotate</string>
+
+    <string name="tab_molecules">Molecules (10)</string>
+    <string name="tab_reactions">Reactions (4)</string>
+
+    <string name="tap_to_place_format">Tap surface to place %1$s</string>
+    <string name="gesture_hint">Drag to rotate  •  Pinch to zoom</string>
+
+    <string name="action_run_reaction">Run Reaction</string>
+    <string name="action_replay_reaction">Replay</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_grant_camera">Enable Camera</string>
+    <string name="action_use_3d_mode">Use 3D Lab</string>
+
+    <string name="cd_toggle_ar_3d">Switch between AR camera and 3D Lab view</string>
+    <string name="cd_auto_rotate">Toggle auto rotation</string>
+    <string name="cd_reposition">Clear placement and scan surface again</string>
+    <string name="cd_toggle_info">Show or hide molecule details</string>
+
+    <string name="camera_permission_title">Camera needed for AR view</string>
+    <string name="camera_permission_desc">Allow camera access to place 3D molecules on tables and floors, or explore in 3D Lab mode.</string>
+
+    <string name="phase_reactants">Phase: Reactants Ready</string>
+    <string name="phase_combining">Phase: Breaking &amp; Forming Bonds…</string>
+    <string name="phase_products">Phase: Products Formed</string>
+</resources>

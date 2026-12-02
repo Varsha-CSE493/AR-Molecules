@@ -1,0 +1,6 @@
+{
+  "name": "AR Molecules",
+  "description": "AR Chemistry Molecule Visualizer using Google ARCore to inspect 3D molecules and run predefined chemical reactions on real-world surfaces.",
+  "requestFramePermissions": ["CAMERA"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lab_bg">#FF0B1120</color>
+    <color name="hud_surface">#D90F172A</color>
+    <color name="hud_surface_elevated">#E61E293B</color>
+    <color name="hud_stroke">#3394A3B8</color>
+    <color name="hud_stroke_selected">#FF38BDF8</color>
+    <color name="accent_cyan">#FF38BDF8</color>
+    <color name="accent_cyan_dim">#2638BDF8</color>
+    <color name="accent_emerald">#FF10B981</color>
+    <color name="accent_amber">#FFF59E0B</color>
+    <color name="text_primary">#FFF8FAFC</color>
+    <color name="text_secondary">#FFCBD5E1</color>
+    <color name="text_muted">#FF94A3B8</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+</resources>
