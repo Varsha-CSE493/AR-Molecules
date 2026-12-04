@@ -1,0 +1,9 @@
+services:
+  ar-molecules-web:
+    build:
+      context: ./ar-molecules
+      dockerfile: Dockerfile
+    container_name: ar-molecules-web
+    ports:
+      - "8080:80"
+    restart: unless-stopped

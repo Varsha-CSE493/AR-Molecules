@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AR Molecules – Explore Chemistry in Augmented Reality</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Glass Navigation Bar -->
+    <header class="top-nav glass-panel">
+      <div class="brand" data-nav="home" role="button" tabindex="0">
+        <img src="assets/icons/favicon.svg" alt="AR Molecules logo" class="brand-icon" />
+        <div>
+          <span class="brand-title">AR MOLECULES</span>
+          <span class="brand-sub">Explore. Interact. React.</span>
+        </div>
+      </div>
+
+      <button id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Toggle navigation menu">
+        ☰
+      </button>
+
+      <nav id="main-nav" class="nav-links" aria-label="Main navigation">
+        <button class="nav-btn active" data-nav="home">Home</button>
+        <button class="nav-btn" data-nav="ar-lab">AR Laboratory</button>
+        <button class="nav-btn" data-nav="library">Molecule Library</button>
+        <button class="nav-btn" data-nav="explorer">3D Explorer</button>
+        <button class="nav-btn" data-nav="reactions">Reaction Lab</button>
+        <button class="nav-btn" data-nav="builder">Reaction Builder</button>
+        <button class="nav-btn" data-nav="learning">Learning Center</button>
+        <button class="nav-btn" data-nav="quiz">Chemistry Quiz</button>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <!-- 1. HOME SECTION -->
+      <section id="section-home" class="page-section active">
+        <div class="hero-card glass-panel">
+          <div class="hero-copy">
+            <span class="neon-badge">WebXR &amp; Three.js Virtual Chemistry Lab</span>
+            <h1>AR MOLECULES</h1>
+            <p class="hero-subtitle">Explore. Interact. React.</p>
+            <p class="hero-desc">
+              Point your camera at any table or desk to place accurate 3D molecules in your real-world surroundings,
+              inspect individual atoms and bonds, and simulate balanced chemical reactions live in Augmented Reality.
+            </p>
+            <div class="hero-actions">
+              <button class="btn-primary btn-lg" data-nav="ar-lab">START AR LAB</button>
+              <button class="btn-secondary btn-lg" data-nav="explorer">Open 3D Explorer</button>
+              <button class="btn-outline btn-lg" data-nav="reactions">Simulate Reactions</button>
+            </div>
+            <div id="home-compat-banner" class="compat-pill">
+              Checking WebXR &amp; camera capabilities…
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div id="home-hero-canvas" class="mini-3d-stage" aria-label="Interactive 3D Water Molecule Preview"></div>
+            <p class="stage-caption">Interactive 3D Water (H₂O) • Drag to orbit</p>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card glass-panel" data-nav="ar-lab">
+            <span class="feature-tag">Markerless AR</span>
+            <h3>Real-World Surface AR</h3>
+            <p>Detect surfaces via WebXR hit-testing or use live camera fallback with multi-molecule placement.</p>
+          </article>
+          <article class="feature-card glass-panel" data-nav="library">
+            <span class="feature-tag">10 Structures</span>
+            <h3>3D Molecule Library</h3>
+            <p>From H₂O and CH₄ to Glucose (C₆H₁₂O₆), Ethanol, and NaCl with element-accurate CPK coloring.</p>
+          </article>
+          <article class="feature-card glass-panel" data-nav="reactions">
+            <span class="feature-tag">Balanced Equations</span>
+            <h3>Chemical Reaction Lab</h3>
+            <p>Watch bonds break, atoms rearrange, and new molecules form across 8 educational animation stages.</p>
+          </article>
+          <article class="feature-card glass-panel" data-nav="builder">
+            <span class="feature-tag">Conservation of Mass</span>
+            <h3>Build Your Reaction</h3>
+            <p>Combine reactants, verify element conservation, and test valid educational chemical reactions.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. AR LABORATORY SECTION -->
+      <section id="section-ar-lab" class="page-section">
+        <div class="ar-workspace">
+          <video id="ar-camera-video" autoplay playsinline muted></video>
+          <div id="ar-webgl-container"></div>
+
+          <!-- WebXR DOM Overlay / HUD -->
+          <div id="ar-overlay" class="ar-overlay">
+            <div class="ar-top-bar glass-panel">
+              <div class="ar-status-group">
+                <span id="ar-mode-badge" class="status-badge">Initializing AR…</span>
+                <span id="ar-surface-hint" class="ar-hint">Allow camera access to start AR Laboratory</span>
+              </div>
+              <div class="ar-top-actions">
+                <button id="ar-start-xr-btn" class="btn-primary btn-sm">Start Markerless AR</button>
+                <button id="ar-fallback-cam-btn" class="btn-outline btn-sm">Camera Mode</button>
+                <button id="ar-exit-btn" class="btn-outline btn-sm" data-nav="home">Exit</button>
+              </div>
+            </div>
+
+            <div id="ar-permission-card" class="ar-center-card glass-panel hidden">
+              <h3>Camera Access Required</h3>
+              <p id="ar-permission-msg">
+                Allow camera access so AR Molecules can overlay 3D structures on your real-world view.
+              </p>
+              <div class="btn-row">
+                <button id="ar-retry-camera-btn" class="btn-primary">Grant Camera Access</button>
+                <button id="ar-dark-mode-btn" class="btn-outline">Continue Without Camera</button>
+              </div>
+            </div>
+
+            <div class="ar-bottom-panel glass-panel">
+              <div class="ar-control-row">
+                <label class="inline-label">
+                  Molecule:
+                  <select id="ar-molecule-select" class="hud-select"></select>
+                </label>
+                <button id="ar-place-btn" class="btn-primary btn-sm">Place Molecule</button>
+                <button id="ar-clear-btn" class="btn-outline btn-sm">Clear All</button>
+              </div>
+
+              <div class="ar-control-row">
+                <span class="mini-label">Selected (<span id="ar-placed-count">0</span> placed):</span>
+                <button id="ar-scale-down-btn" class="btn-outline btn-xs">Scale −</button>
+                <button id="ar-scale-up-btn" class="btn-outline btn-xs">Scale +</button>
+                <button id="ar-rotate-left-btn" class="btn-outline btn-xs">Rotate ↺</button>
+                <button id="ar-rotate-right-btn" class="btn-outline btn-xs">Rotate ↻</button>
+                <button id="ar-delete-selected-btn" class="btn-danger btn-xs">Remove</button>
+              </div>
+
+              <div class="ar-control-row">
+                <label class="inline-label">
+                  AR Reaction:
+                  <select id="ar-reaction-select" class="hud-select"></select>
+                </label>
+                <button id="ar-trigger-reaction-btn" class="btn-purple btn-sm">Run Reaction in AR</button>
+              </div>
+              <p id="ar-reaction-status" class="ar-micro-note">
+                Tip: Tap the detected surface (or screen in camera fallback) to place molecules, drag to move, and pinch/scroll to zoom.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. MOLECULE LIBRARY SECTION -->
+      <section id="section-library" class="page-section">
+        <div class="section-header">
+          <div>
+            <h2>Molecule Library</h2>
+            <p>10 essential molecules rendered with accurate 3D geometry and CPK element colors.</p>
+          </div>
+          <div class="library-filters">
+            <input id="library-search" type="search" class="hud-input" placeholder="Search molecule or formula (e.g. H₂O, Glucose)…" />
+          </div>
+        </div>
+        <div class="legend-strip glass-panel" id="global-element-legend"></div>
+        <div id="library-grid" class="molecule-grid"></div>
+      </section>
+
+      <!-- 4. 3D MOLECULE EXPLORER SECTION -->
+      <section id="section-explorer" class="page-section">
+        <div class="explorer-layout">
+          <div class="explorer-stage-card glass-panel">
+            <div class="stage-toolbar">
+              <label class="inline-label">
+                Select Molecule:
+                <select id="explorer-molecule-select" class="hud-select"></select>
+              </label>
+              <div class="btn-row">
+                <button id="explorer-autorotate-btn" class="btn-outline btn-sm">Auto-Rotate: ON</button>
+                <button id="explorer-reset-view-btn" class="btn-outline btn-sm">Reset View</button>
+                <button id="explorer-send-ar-btn" class="btn-primary btn-sm">Open in AR</button>
+              </div>
+            </div>
+            <div id="explorer-canvas-container" class="webgl-stage"></div>
+            <p class="stage-caption">Drag to rotate • Scroll/pinch to zoom • Right-drag (or 2-finger drag) to pan • <strong>Tap any atom</strong> to inspect it</p>
+          </div>
+
+          <aside class="explorer-sidebar glass-panel">
+            <div class="sidebar-block">
+              <span id="explorer-formula" class="formula-pill">H₂O</span>
+              <h2 id="explorer-name">Water</h2>
+              <p id="explorer-description" class="muted-text"></p>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <span class="metric-label">Molecular Weight</span>
+                <strong id="explorer-weight">18.015 g/mol</strong>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Geometry</span>
+                <strong id="explorer-geometry">Bent (104.5°)</strong>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Bond Type</span>
+                <strong id="explorer-bond-type">Polar Covalent</strong>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Total Bonds</span>
+                <strong id="explorer-bond-count">2 Single</strong>
+              </div>
+            </div>
+
+            <div class="sidebar-block">
+              <h3>Atom Composition</h3>
+              <div id="explorer-atom-counts" class="chip-list"></div>
+            </div>
+
+            <div class="sidebar-block atom-inspector" id="atom-inspector-panel">
+              <h3>Selected Atom Inspector</h3>
+              <p id="atom-inspector-text" class="muted-text">
+                Tap any 3D atom sphere in the viewer to highlight it and inspect its element properties and chemical role.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 5. CHEMICAL REACTION LAB SECTION -->
+      <section id="section-reactions" class="page-section">
+        <div class="section-header">
+          <div>
+            <h2>Chemical Reaction Lab</h2>
+            <p>Simulate balanced chemical reactions and watch bonds break, atoms rearrange, and products form.</p>
+          </div>
+        </div>
+
+        <div class="reaction-layout">
+          <div class="reaction-stage-card glass-panel">
+            <div class="reaction-selector-bar">
+              <div id="reaction-pills" class="reaction-pills"></div>
+            </div>
+
+            <div class="equation-banner">
+              <span id="reaction-equation-text" class="equation-display">2H₂ + O₂ → 2H₂O</span>
+              <span id="reaction-energy-badge" class="neon-badge">Exothermic</span>
+            </div>
+
+            <div id="reaction-canvas-container" class="webgl-stage"></div>
+
+            <div class="timeline-panel">
+              <div class="timeline-header">
+                <span id="reaction-stage-label" class="stage-name">Stage 1: Reactants Appear</span>
+                <span id="reaction-progress-pct">0%</span>
+              </div>
+              <input id="reaction-timeline" type="range" min="0" max="1000" value="0" class="timeline-slider" />
+              <div id="reaction-stage-dots" class="stage-dots"></div>
+
+              <div class="playback-controls">
+                <button id="rxn-play-btn" class="btn-primary btn-sm">Play</button>
+                <button id="rxn-pause-btn" class="btn-outline btn-sm">Pause</button>
+                <button id="rxn-resume-btn" class="btn-outline btn-sm">Resume</button>
+                <button id="rxn-restart-btn" class="btn-outline btn-sm">Restart</button>
+                <label class="inline-label">
+                  Speed:
+                  <select id="rxn-speed-select" class="hud-select">
+                    <option value="0.5">0.5× Slow</option>
+                    <option value="1" selected>1.0× Normal</option>
+                    <option value="1.5">1.5× Fast</option>
+                    <option value="2">2.0× Quick</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="reaction-sidebar glass-panel">
+            <h3 id="reaction-title">Formation of Water</h3>
+            <p id="reaction-explanation" class="muted-text"></p>
+
+            <div class="sidebar-block">
+              <h4>Atom Conservation Table</h4>
+              <div id="reaction-conservation-list" class="conservation-list"></div>
+            </div>
+
+            <div class="sidebar-block">
+              <h4>Reactant vs. Product Atom Count</h4>
+              <div class="chart-box">
+                <canvas id="reaction-chart"></canvas>
+              </div>
+            </div>
+
+            <p class="safety-note">
+              Educational Visualization Notice: This 3D simulation illustrates balanced stoichiometry and molecular rearrangement and does not substitute for physical laboratory safety procedures.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 6. REACTION BUILDER SECTION -->
+      <section id="section-builder" class="page-section">
+        <div class="section-header">
+          <div>
+            <h2>BUILD YOUR REACTION</h2>
+            <p>Combine reactants from the molecule library, verify atom conservation, and run supported reactions.</p>
+          </div>
+        </div>
+
+        <div class="builder-layout">
+          <div class="glass-panel builder-card">
+            <h3>1. Choose Reactants &amp; Quantities</h3>
+            <div class="builder-add-row">
+              <select id="builder-molecule-select" class="hud-select"></select>
+              <button id="builder-add-btn" class="btn-primary btn-sm">Add to Workspace</button>
+              <button id="builder-clear-btn" class="btn-outline btn-sm">Clear</button>
+            </div>
+            <div id="builder-workspace-list" class="workspace-list"></div>
+
+            <h3 class="mt-16">Quick Load Supported Presets</h3>
+            <div id="builder-presets" class="preset-chips"></div>
+          </div>
+
+          <div class="glass-panel builder-card">
+            <h3>2. Reaction Analysis &amp; Products</h3>
+            <div id="builder-result-banner" class="builder-status"></div>
+            <div id="builder-atom-comparison" class="conservation-list mt-12"></div>
+            <div class="btn-row mt-16">
+              <button id="builder-animate-btn" class="btn-primary" disabled>Animate in Reaction Lab</button>
+              <button id="builder-ar-btn" class="btn-purple" disabled>Run in AR Lab</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. LEARNING CENTER SECTION -->
+      <section id="section-learning" class="page-section">
+        <div class="section-header">
+          <div>
+            <h2>Learning Center</h2>
+            <p>Core chemistry concepts behind 3D molecular structures, bonding, and chemical reactions.</p>
+          </div>
+        </div>
+        <div id="learning-grid" class="learning-grid"></div>
+      </section>
+
+      <!-- 8. CHEMISTRY QUIZ SECTION -->
+      <section id="section-quiz" class="page-section">
+        <div class="section-header">
+          <div>
+            <h2>Chemistry Quiz</h2>
+            <p>Test your mastery of molecular formulas, atom counts, bond types, and balanced equations.</p>
+          </div>
+          <div class="score-pill glass-panel">
+            Score: <strong id="quiz-score-live">0 / 0</strong>
+          </div>
+        </div>
+
+        <div id="quiz-container" class="quiz-card glass-panel"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
