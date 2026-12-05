@@ -5,10 +5,10 @@ Interactive WebAR chemistry laboratory built with **HTML5**, **CSS3**, **ES6+ Ja
 ## Features
 
 - **Markerless WebXR AR Laboratory**: Detects surfaces with WebXR `hit-test` and lets users place, select, move, scale, rotate, remove, and react molecules in real space.
-- **Graceful Camera Fallback**: Uses live `getUserMedia` camera background with touch-based 3D molecule placement, drag positioning, pinch/scroll zoom, and clear mode labeling on non-WebXR browsers.
-- **10-Molecule 3D Library**: Water (`H₂O`), Carbon dioxide (`CO₂`), Oxygen (`O₂`), Hydrogen (`H₂`), Methane (`CH₄`), Ammonia (`NH₃`), Nitrogen (`N₂`), Glucose (`C₆H₁₂O₆`), Ethanol (`C₂H₅OH`), and Sodium chloride (`NaCl`).
+- **Graceful Camera Fallback**: Uses live `getUserMedia` camera background—automatically selecting the rear (`environment`) camera on phones/tablets and the webcam on laptops/desktops, with a Switch Camera toggle for multi-camera devices—plus touch-based 3D molecule placement, drag positioning, pinch/scroll zoom, and clear mode labeling.
+- **13-Molecule 3D Library**: Water (`H₂O`), Carbon dioxide (`CO₂`), Oxygen (`O₂`), Hydrogen (`H₂`), Methane (`CH₄`), Ammonia (`NH₃`), Nitrogen (`N₂`), Glucose (`C₆H₁₂O₆`), Ethanol (`C₂H₅OH`), Sodium chloride (`NaCl`), Ozone (`O₃`), Sulfur dioxide (`SO₂`), and Hydrogen chloride (`HCl`).
 - **3D Molecule Explorer**: Orbit, zoom, pan, and tap any individual atom to inspect its element properties and chemical role.
-- **Chemical Reaction Lab (8-Stage Animation)**: Balanced simulations for Water formation, CO₂ formation, Methane combustion, Hydrogen combustion, and Photosynthesis, complete with Play/Pause/Resume/Restart, Speed control, Timeline scrubber, and Chart.js atom conservation charts.
+- **Chemical Reaction Lab (8-Stage Animation)**: Balanced simulations for Water formation, CO₂ formation, Methane combustion, Hydrogen combustion, Photosynthesis, Ammonia synthesis (Haber-Bosch), and Ozone formation, complete with Play/Pause/Resume/Restart, Speed control, Timeline scrubber, and Chart.js atom conservation charts.
 - **Build Your Reaction**: Interactive stoichiometry workspace validating balanced combinations and atom conservation.
 - **Learning Center & Chemistry Quiz**: Core chemistry concepts and an 8-question interactive quiz with explanations.
 

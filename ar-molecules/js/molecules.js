@@ -337,6 +337,56 @@ export const MOLECULES = [
       { el: 'Cl', pos: [0.72, 0, 0], role: 'Chloride anion (Cl⁻) carrying a full negative charge.' }
     ],
     bonds: [{ a: 0, b: 1, order: 1, ionic: true }]
+  },
+  {
+    id: 'o3',
+    name: 'Ozone',
+    formula: 'O₃',
+    weight: '48.00 g/mol',
+    geometry: 'Bent (116.8°)',
+    bondType: 'Polar Covalent (Resonance)',
+    description: 'Triatomic oxygen allotrope in Earth’s upper atmosphere that absorbs harmful ultraviolet radiation.',
+    atoms: [
+      { el: 'O', pos: [0, 0.28, 0], role: 'Central oxygen atom carrying a formal positive resonance character.' },
+      { el: 'O', pos: [-0.98, -0.32, 0], role: 'Terminal oxygen sharing delocalized π-bond character.' },
+      { el: 'O', pos: [0.98, -0.32, 0], role: 'Terminal oxygen completing the 116.8° bent ozone geometry.' }
+    ],
+    bonds: [
+      { a: 0, b: 1, order: 2 },
+      { a: 0, b: 2, order: 1 }
+    ]
+  },
+  {
+    id: 'so2',
+    name: 'Sulfur dioxide',
+    formula: 'SO₂',
+    weight: '64.07 g/mol',
+    geometry: 'Bent (119.0°)',
+    bondType: 'Polar Covalent (Double)',
+    description: 'Bent volcanic and industrial gas with a central sulfur atom double-bonded to two oxygens.',
+    atoms: [
+      { el: 'S', pos: [0, 0.28, 0], role: 'Central sulfur atom with one lone electron pair bending the molecule.' },
+      { el: 'O', pos: [-1.08, -0.35, 0], role: 'Strongly electronegative terminal oxygen double-bonded to sulfur.' },
+      { el: 'O', pos: [1.08, -0.35, 0], role: 'Second terminal oxygen creating a net polar dipole moment.' }
+    ],
+    bonds: [
+      { a: 0, b: 1, order: 2 },
+      { a: 0, b: 2, order: 2 }
+    ]
+  },
+  {
+    id: 'hcl',
+    name: 'Hydrogen chloride',
+    formula: 'HCl',
+    weight: '36.46 g/mol',
+    geometry: 'Linear (Diatomic)',
+    bondType: 'Polar Covalent',
+    description: 'Strongly polar diatomic molecule that forms hydrochloric acid when dissolved in water.',
+    atoms: [
+      { el: 'H', pos: [-0.64, 0, 0], role: 'Hydrogen atom carrying a partial positive charge (δ+).' },
+      { el: 'Cl', pos: [0.54, 0, 0], role: 'Electronegative chlorine atom pulling bonding electrons toward itself (δ−).' }
+    ],
+    bonds: [{ a: 0, b: 1, order: 1 }]
   }
 ];
 

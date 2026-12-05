@@ -31,6 +31,7 @@ export class ArLaboratoryController {
     this.surfaceHint = document.getElementById('ar-surface-hint');
     this.permissionCard = document.getElementById('ar-permission-card');
     this.permissionMsg = document.getElementById('ar-permission-msg');
+    this.switchCamBtn = document.getElementById('ar-switch-cam-btn');
     this.moleculeSelect = document.getElementById('ar-molecule-select');
     this.reactionSelect = document.getElementById('ar-reaction-select');
     this.placedCountEl = document.getElementById('ar-placed-count');
@@ -116,6 +117,7 @@ export class ArLaboratoryController {
   bindUi() {
     document.getElementById('ar-start-xr-btn').addEventListener('click', () => this.startMarkerlessXr());
     document.getElementById('ar-fallback-cam-btn').addEventListener('click', () => this.startCameraFallback());
+    this.switchCamBtn?.addEventListener('click', () => this.handleSwitchCamera());
     document.getElementById('ar-retry-camera-btn').addEventListener('click', () => this.startCameraFallback());
     document.getElementById('ar-dark-mode-btn').addEventListener('click', () => {
       this.permissionCard.classList.add('hidden');
@@ -260,14 +262,36 @@ export class ArLaboratoryController {
     this.reticle.visible = false;
 
     const res = await this.cameraCtrl.startCamera();
+    this._applyCameraResult(res);
+  }
+
+  async handleSwitchCamera() {
+    if (this.inXrMode) return;
+    const res = await this.cameraCtrl.switchCamera();
+    this._applyCameraResult(res);
+  }
+
+  _applyCameraResult(res) {
     if (res.ok) {
       this.permissionCard.classList.add('hidden');
-      this.setModeBadge('Camera Fallback Mode (Not Tracked Spatial AR)', true);
-      this.surfaceHint.textContent = 'Live camera active. Tap screen to place molecules, drag to move, scroll/pinch to zoom.';
+      const camKind = res.isMobile
+        ? res.facingMode === 'user'
+          ? 'Phone Front Camera'
+          : 'Phone Rear Camera'
+        : 'Laptop Webcam';
+      this.setModeBadge(`${camKind} Active`, true);
+      const labelSuffix = res.deviceLabel ? ` (${res.deviceLabel})` : '';
+      this.surfaceHint.textContent = `${camKind}${labelSuffix} active. Tap screen to place molecules, drag to move, scroll/pinch to zoom.`;
+      if (this.switchCamBtn) {
+        this.switchCamBtn.classList.toggle('hidden', (res.deviceCount || 0) < 2);
+      }
       if (this.placedObjects.length === 0) {
         this.placeMoleculeAtPosition(new THREE.Vector3(0, 0.05, 0));
       }
     } else {
+      if (this.switchCamBtn) {
+        this.switchCamBtn.classList.add('hidden');
+      }
       this.permissionMsg.textContent = res.reason;
       this.permissionCard.classList.remove('hidden');
       this.setModeBadge('Camera Unavailable — 3D Overlay Mode', true);

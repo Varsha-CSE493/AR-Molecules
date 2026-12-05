@@ -1,0 +1,5 @@
+README.md
+.nojekyll
+Dockerfile
+nginx.conf
+.dockerignore

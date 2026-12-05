@@ -78,9 +78,9 @@
             <p>Detect surfaces via WebXR hit-testing or use live camera fallback with multi-molecule placement.</p>
           </article>
           <article class="feature-card glass-panel" data-nav="library">
-            <span class="feature-tag">10 Structures</span>
+            <span class="feature-tag">13 Structures</span>
             <h3>3D Molecule Library</h3>
-            <p>From H₂O and CH₄ to Glucose (C₆H₁₂O₆), Ethanol, and NaCl with element-accurate CPK coloring.</p>
+            <p>From H₂O, O₃, and SO₂ to Glucose (C₆H₁₂O₆), Ethanol, and NaCl with element-accurate CPK coloring.</p>
           </article>
           <article class="feature-card glass-panel" data-nav="reactions">
             <span class="feature-tag">Balanced Equations</span>
@@ -111,6 +111,7 @@
               <div class="ar-top-actions">
                 <button id="ar-start-xr-btn" class="btn-primary btn-sm">Start Markerless AR</button>
                 <button id="ar-fallback-cam-btn" class="btn-outline btn-sm">Camera Mode</button>
+                <button id="ar-switch-cam-btn" class="btn-outline btn-sm hidden">Switch Camera</button>
                 <button id="ar-exit-btn" class="btn-outline btn-sm" data-nav="home">Exit</button>
               </div>
             </div>
@@ -165,7 +166,7 @@
         <div class="section-header">
           <div>
             <h2>Molecule Library</h2>
-            <p>10 essential molecules rendered with accurate 3D geometry and CPK element colors.</p>
+            <p>13 essential molecules rendered with accurate 3D geometry and CPK element colors.</p>
           </div>
           <div class="library-filters">
             <input id="library-search" type="search" class="hud-input" placeholder="Search molecule or formula (e.g. H₂O, Glucose)…" />

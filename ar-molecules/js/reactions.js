@@ -76,6 +76,31 @@ export const REACTIONS = [
       { id: 'o2', count: 6 }
     ],
     isPhotosynthesis: true
+  },
+  {
+    id: 'haber_ammonia',
+    title: 'Ammonia Synthesis (Haber-Bosch)',
+    equation: 'N₂ + 3H₂ → 2NH₃',
+    energyLabel: 'Exothermic (Catalytic)',
+    explanation:
+      'Nitrogen’s strong N≡N triple bond and three H–H single bonds break under high pressure and temperature to form two trigonal-pyramidal ammonia molecules.',
+    reactants: [
+      { id: 'n2', count: 1 },
+      { id: 'h2', count: 3 }
+    ],
+    products: [{ id: 'nh3', count: 2 }],
+    isPhotosynthesis: false
+  },
+  {
+    id: 'ozone_formation',
+    title: 'Ozone Formation',
+    equation: '3O₂ → 2O₃',
+    energyLabel: 'Endothermic (UV)',
+    explanation:
+      'Three diatomic oxygen molecules absorb ultraviolet energy, split, and recombine into two bent ozone (O₃) molecules in the stratosphere.',
+    reactants: [{ id: 'o2', count: 3 }],
+    products: [{ id: 'o3', count: 2 }],
+    isPhotosynthesis: false
   }
 ];
 
